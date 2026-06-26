@@ -1,0 +1,210 @@
+{
+  "samples": [
+    {
+      "name": "Wrong Transfer",
+      "request": {
+        "customer_id": "CUST-1001",
+        "complaint_text": "I accidentally sent 2500 taka to the wrong bKash number. I meant to send it to my brother but typed the wrong mobile number.",
+        "channel": "app",
+        "priority": "high",
+        "transaction_history": [
+          {
+            "transaction_id": "TXN-9981",
+            "amount": 2500.0,
+            "currency": "BDT",
+            "timestamp": "2025-06-25T14:32:00Z",
+            "status": "success",
+            "type": "transfer",
+            "recipient": "01812345678"
+          }
+        ]
+      },
+      "expected_response": {
+        "case_type": "wrong_transfer",
+        "department": "Transfers & Disputes",
+        "evidence_verdict": "probable",
+        "escalate": true
+      }
+    },
+    {
+      "name": "Payment Failed",
+      "request": {
+        "customer_id": "CUST-1002",
+        "complaint_text": "My payment failed but money was deducted from my account. The transaction shows failed but 1000 taka is gone.",
+        "channel": "app",
+        "priority": "high",
+        "transaction_history": [
+          {
+            "transaction_id": "TXN-4412",
+            "amount": 1000.0,
+            "currency": "BDT",
+            "timestamp": "2025-06-25T09:15:00Z",
+            "status": "failed",
+            "type": "payment",
+            "merchant": "ShopXYZ"
+          }
+        ]
+      },
+      "expected_response": {
+        "case_type": "payment_failed",
+        "department": "Payments & Reconciliation",
+        "evidence_verdict": "confirmed",
+        "escalate": false
+      }
+    },
+    {
+      "name": "Duplicate Payment",
+      "request": {
+        "customer_id": "CUST-1003",
+        "complaint_text": "I was charged twice for the same order. My account shows double deduction of 750 taka.",
+        "channel": "web",
+        "priority": "medium",
+        "transaction_history": [
+          {
+            "transaction_id": "TXN-7701",
+            "amount": 750.0,
+            "currency": "BDT",
+            "timestamp": "2025-06-24T16:00:00Z",
+            "status": "success",
+            "type": "payment",
+            "merchant": "FoodPanda"
+          },
+          {
+            "transaction_id": "TXN-7702",
+            "amount": 750.0,
+            "currency": "BDT",
+            "timestamp": "2025-06-24T16:01:30Z",
+            "status": "success",
+            "type": "payment",
+            "merchant": "FoodPanda"
+          }
+        ]
+      },
+      "expected_response": {
+        "case_type": "duplicate_payment",
+        "department": "Payments & Reconciliation",
+        "evidence_verdict": "confirmed",
+        "escalate": true
+      }
+    },
+    {
+      "name": "Refund Request",
+      "request": {
+        "customer_id": "CUST-1004",
+        "complaint_text": "I cancelled my order but did not get a refund. I want my money back. The product was never delivered.",
+        "channel": "call",
+        "priority": "medium",
+        "transaction_history": [
+          {
+            "transaction_id": "TXN-3300",
+            "amount": 1800.0,
+            "currency": "BDT",
+            "timestamp": "2025-06-20T11:00:00Z",
+            "status": "success",
+            "type": "payment",
+            "merchant": "Daraz"
+          }
+        ]
+      },
+      "expected_response": {
+        "case_type": "refund_request",
+        "department": "Refunds & Reversals",
+        "evidence_verdict": "probable",
+        "escalate": false
+      }
+    },
+    {
+      "name": "Phishing / Social Engineering",
+      "request": {
+        "customer_id": "CUST-1005",
+        "complaint_text": "Someone called me pretending to be bKash customer care and I accidentally gave them my OTP. Now money has been taken from my account without my permission.",
+        "channel": "call",
+        "priority": "critical",
+        "transaction_history": [
+          {
+            "transaction_id": "TXN-8800",
+            "amount": 5000.0,
+            "currency": "BDT",
+            "timestamp": "2025-06-26T08:45:00Z",
+            "status": "success",
+            "type": "transfer",
+            "recipient": "01999887766"
+          }
+        ]
+      },
+      "expected_response": {
+        "case_type": "phishing_or_social_engineering",
+        "department": "Fraud & Security",
+        "evidence_verdict": "probable",
+        "escalate": true
+      }
+    },
+    {
+      "name": "Merchant Settlement Delay",
+      "request": {
+        "customer_id": "MERCH-2001",
+        "complaint_text": "My merchant settlement has been delayed for 5 days. The payment was received from the customer but not credited to my business account.",
+        "channel": "web",
+        "priority": "high",
+        "transaction_history": [
+          {
+            "transaction_id": "TXN-5510",
+            "amount": 12000.0,
+            "currency": "BDT",
+            "timestamp": "2025-06-21T10:00:00Z",
+            "status": "success",
+            "type": "payment",
+            "merchant": "GreenStore BD"
+          }
+        ]
+      },
+      "expected_response": {
+        "case_type": "merchant_settlement_delay",
+        "department": "Merchant Services",
+        "evidence_verdict": "probable",
+        "escalate": false
+      }
+    },
+    {
+      "name": "Agent Cash-In Issue",
+      "request": {
+        "customer_id": "CUST-1006",
+        "complaint_text": "I went to a bKash agent point for cash in but the transaction failed and money was taken from me. The agent is not responding now.",
+        "channel": "app",
+        "priority": "high",
+        "transaction_history": [
+          {
+            "transaction_id": "TXN-6670",
+            "amount": 3000.0,
+            "currency": "BDT",
+            "timestamp": "2025-06-25T15:30:00Z",
+            "status": "failed",
+            "type": "cash_in"
+          }
+        ]
+      },
+      "expected_response": {
+        "case_type": "agent_cash_in_issue",
+        "department": "Agent Network Support",
+        "evidence_verdict": "confirmed",
+        "escalate": true
+      }
+    },
+    {
+      "name": "No Transaction History (Other)",
+      "request": {
+        "customer_id": "CUST-1007",
+        "complaint_text": "I have a general question about how to update my profile information.",
+        "channel": "chat",
+        "priority": "low",
+        "transaction_history": []
+      },
+      "expected_response": {
+        "case_type": "other",
+        "department": "General Customer Support",
+        "evidence_verdict": "no_history",
+        "escalate": false
+      }
+    }
+  ]
+}
